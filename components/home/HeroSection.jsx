@@ -157,7 +157,7 @@ const HeroSection = () => {
                 <span className="text-[#E8D8C4] font-semibold">
                   Sujal Koshta
                 </span>
-                . A Full-Stack Developer blending technical precision with
+                . A Full-Stack & ML Developer blending technical precision with
                 artistic direction to build immersive web experiences.
               </p>
             </RevealText>

@@ -16,6 +16,30 @@ import {
 
 export const projectsData = [
   // =========================
+  // CURRENT INTERNSHIP
+  // =========================
+  {
+    id: 'ehawkers-1',
+    category: 'Internship',
+    internshipTitle: 'Current Internship',
+    dateRange: 'Jun 2026 – Present',
+    isCurrent: true,
+    isRecent: false,
+    isLiveProject: false,
+    company: 'eHawkers Marketing',
+    title: 'eHawkers Marketing',
+    role: 'Software Engineering Intern',
+    shortDescription:
+      'Full-stack development at a digital marketing agency — building and maintaining web features using React, Node.js, and MongoDB.',
+    details: [],
+    impact: 'Ongoing internship — details to be updated.',
+    tech: ['React', 'Node.js', 'MongoDB'],
+    images: [],
+    liveLink: '',
+    githubLink: '',
+  },
+
+  // =========================
   // RECENT INTERNSHIPS
   // =========================
   {
@@ -249,7 +273,7 @@ export const projectsData = [
     id: 'personal-3',
     category: 'Personal Project',
     projectType: 'ML-Based',
-    company: 'Personal (Collaboration)',
+    company: 'Personal',
     title: 'Medi-Setu (Medical Bridge)',
     shortDescription:
       'Mobile-first telemedicine ecosystem connecting patients, doctors, pharmacies, and labs in low-bandwidth regions.',
@@ -299,11 +323,10 @@ const isPortraitImage = (image) => {
 const ProjectsInteractive = () => {
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // Filter by internship type
+  const currentInternship = projectsData.filter((p) => p.isCurrent === true);
   const recentInternships = projectsData.filter((p) => p.isRecent === true);
   const firstInternship = projectsData.filter((p) => p.internshipTitle === 'First Internship');
 
-  // Personal projects — use projectType directly to avoid overlaps
   const fullStackProjects = projectsData.filter(
     (p) => p.category === 'Personal Project' && p.projectType === 'Full-Stack',
   );
@@ -311,13 +334,40 @@ const ProjectsInteractive = () => {
     (p) => p.category === 'Personal Project' && p.projectType === 'ML-Based',
   );
 
-  // Disable body scroll when modal is open
   useEffect(() => {
     document.body.style.overflow = selectedProject ? 'hidden' : 'unset';
   }, [selectedProject]);
 
   return (
     <section className="bg-[#2a0a10] text-[#E8D8C4] py-24 px-6 md:px-12 w-full relative border-t border-[#C7B7A3]/10">
+
+      {/* ── SECTION 0: CURRENT INTERNSHIP ── */}
+      <div className="max-w-[1400px] mx-auto mb-32">
+        <div className="flex flex-col md:flex-row items-end justify-between mb-12 border-b border-[#C7B7A3]/10 pb-6">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-[#C7B7A3] font-mono text-sm tracking-widest uppercase">
+                Current
+              </span>
+              <span className="px-3 py-1 bg-[#E8D8C4]/10 border border-[#E8D8C4]/30 rounded-full text-[#E8D8C4] text-xs font-medium uppercase tracking-wider flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 bg-[#E8D8C4] rounded-full animate-pulse shadow-[0_0_8px_rgba(232,216,196,0.8)]"></span>
+                Active
+              </span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-serif text-[#E8D8C4]">
+              <span className="text-[#C7B7A3]">eHawkers</span> Marketing
+            </h2>
+            <p className="text-[#C7B7A3]/70 text-sm mt-2 font-mono">
+              Jun 2026 – Present
+            </p>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {currentInternship.map((project) => (
+            <CurrentCard key={project.id} project={project} />
+          ))}
+        </div>
+      </div>
 
       {/* ── SECTION 1: RECENT INTERNSHIP ── */}
       <div className="max-w-[1400px] mx-auto mb-32">
@@ -328,7 +378,7 @@ const ProjectsInteractive = () => {
                 Recent Internship
               </span>
               <span className="px-3 py-1 bg-[#C7B7A3]/10 border border-[#C7B7A3]/30 rounded-full text-[#C7B7A3] text-xs font-medium uppercase tracking-wider">
-                Current
+                Second
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-serif text-[#E8D8C4]">
@@ -432,6 +482,44 @@ const ProjectsInteractive = () => {
         )}
       </AnimatePresence>
     </section>
+  );
+};
+
+// ─── CURRENT CARD ─────────────────────────────────────────────────────────────
+
+const CurrentCard = ({ project }) => {
+  return (
+    <div className="bg-[#22080d] border border-[#E8D8C4]/15 rounded-3xl overflow-hidden shadow-lg p-8">
+      <div className="flex items-start justify-between mb-6">
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <FaBuilding className="text-[#C7B7A3]/60" size={14} />
+            <span className="text-[#C7B7A3] text-xs font-mono uppercase tracking-widest">
+              {project.company}
+            </span>
+          </div>
+          <h3 className="text-2xl font-serif text-[#E8D8C4] mb-1">{project.role}</h3>
+          <p className="text-[#C7B7A3]/70 text-sm font-mono">{project.dateRange}</p>
+        </div>
+        <span className="px-3 py-1.5 bg-[#E8D8C4]/10 border border-[#E8D8C4]/20 rounded-full text-[#E8D8C4] text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 shrink-0">
+          <span className="w-1.5 h-1.5 bg-[#E8D8C4] rounded-full animate-pulse"></span>
+          In Progress
+        </span>
+      </div>
+      <p className="text-[#C7B7A3]/70 text-sm leading-relaxed border-t border-[#C7B7A3]/10 pt-6">
+        {project.shortDescription}
+      </p>
+      <div className="mt-6 flex flex-wrap gap-2">
+        {project.tech.map((t, i) => (
+          <span
+            key={i}
+            className="text-[10px] text-[#C7B7A3] border border-[#C7B7A3]/20 px-2 py-1 rounded"
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+    </div>
   );
 };
 
