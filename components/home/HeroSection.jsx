@@ -134,7 +134,7 @@ const HeroSection = () => {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
               </span>
               <span className="text-xs font-mono uppercase tracking-widest text-[#C7B7A3]">
-                Available for Hire
+                Open for commission work
               </span>
             </div>
           </RevealText>
