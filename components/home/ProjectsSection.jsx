@@ -18,27 +18,58 @@ export const projectsData = [
   // =========================
   // CURRENT INTERNSHIP
   // =========================
-  {
-    id: 'ehawkers-1',
-    category: 'Internship',
-    internshipTitle: 'Current Internship',
-    dateRange: 'Jun 2026 – Present',
-    isCurrent: true,
-    isRecent: false,
-    isLiveProject: false,
-    company: 'eHawkers  Marketing',
-    title: 'eHawkers Marketing',
-    role: 'Software Engineering Intern',
-    shortDescription:
-      'Full-stack development at a digital marketing agency — building and maintaining web features using React, Node.js, and MongoDB.',
-    details: [],
-    impact: 'Ongoing internship — details to be updated.',
-    tech: ['React', 'Node.js', 'MongoDB'],
-    images: [],
-    liveLink: '',
-    githubLink: '',
-  },
-
+{
+  id: 'ehawkers-1',
+  category: 'Internship',
+  internshipTitle: 'eHawkers Internship',
+  dateRange: 'Jun 2026 – Jul 2026',
+  isCurrent: false,
+  isRecent: false,
+  isLiveProject: true,
+  company: 'eHawkers Marketing',
+  title: 'Bhojankart — User Platform',
+  role: 'Software Engineering Intern',
+  shortDescription:
+    'Customer-facing food ordering platform for browsing menus, placing orders, and tracking deliveries in real time.',
+  details: [
+    'Built the customer-facing storefront using React and Node.js.',
+    'Implemented menu browsing, cart, and checkout workflows.',
+    'Integrated order tracking and MongoDB-backed data persistence.',
+    'Designed a responsive, mobile-friendly ordering experience.',
+  ],
+  impact:
+    'Shipped a live production food-ordering platform used by real customers at bhojankart.com.',
+  tech: ['React', 'Node.js', 'MongoDB'],
+  images: ['bhojankart1.png', 'bhojankart2.png', 'bhojankart3.png', 'bhojankart4.png'],
+  liveLink: 'https://bhojankart.com/',
+  githubLink: '',
+},
+{
+  id: 'ehawkers-2',
+  category: 'Internship',
+  internshipTitle: 'eHawkers Internship',
+  dateRange: 'Jun 2026 – Jul 2026',
+  isCurrent: false,
+  isRecent: false,
+  isLiveProject: true,
+  company: 'eHawkers Marketing',
+  title: 'Bhojankart — Admin Panel',
+  role: 'Software Engineering Intern',
+  shortDescription:
+    'Mobile-first admin dashboard for vendors to manage menus, orders, and day-to-day operations.',
+  details: [
+    'Built a dedicated admin/vendor mobile web app for order and menu management.',
+    'Implemented real-time order status updates for vendors.',
+    'Designed a lightweight, mobile-optimized admin UI.',
+    'Connected admin actions to the same MongoDB backend as the user platform.',
+  ],
+  impact:
+    'Gave vendors a mobile-first tool to manage orders and menus without needing a desktop.',
+  tech: ['React', 'Node.js', 'MongoDB'],
+  images: ['bhojankartadmin1.png', 'bhojankartadmin2.png', 'bhojankartadmin3.png', 'bhojankartadmin4.png'],
+  liveLink: '',
+  githubLink: '',
+},
   // =========================
   // RECENT INTERNSHIPS
   // =========================
@@ -322,8 +353,7 @@ const isPortraitImage = (image) => {
 
 const ProjectsInteractive = () => {
   const [selectedProject, setSelectedProject] = useState(null);
-
-  const currentInternship = projectsData.filter((p) => p.isCurrent === true);
+const ehawkersProjects = projectsData.filter((p) => p.internshipTitle === 'eHawkers Internship');
   const recentInternships = projectsData.filter((p) => p.isRecent === true);
   const firstInternship = projectsData.filter((p) => p.internshipTitle === 'First Internship');
 
@@ -349,10 +379,9 @@ const ProjectsInteractive = () => {
               <span className="text-[#C7B7A3] font-mono text-sm tracking-widest uppercase">
                 Current
               </span>
-              <span className="px-3 py-1 bg-[#E8D8C4]/10 border border-[#E8D8C4]/30 rounded-full text-[#E8D8C4] text-xs font-medium uppercase tracking-wider flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-[#E8D8C4] rounded-full animate-pulse shadow-[0_0_8px_rgba(232,216,196,0.8)]"></span>
-                Active
-              </span>
+            <span className="px-3 py-1 bg-[#C7B7A3]/10 border border-[#C7B7A3]/30 rounded-full text-[#C7B7A3] text-xs font-medium uppercase tracking-wider">
+  Completed
+</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-serif text-[#E8D8C4]">
               <span className="text-[#C7B7A3]">eHawkers</span> Marketing
@@ -363,9 +392,9 @@ const ProjectsInteractive = () => {
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {currentInternship.map((project) => (
-            <CurrentCard key={project.id} project={project} />
-          ))}
+       {ehawkersProjects.map((project) => (
+  <FeaturedCard key={project.id} project={project} onClick={() => setSelectedProject(project)} />
+))}
         </div>
       </div>
 
