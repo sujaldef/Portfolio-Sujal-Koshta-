@@ -26,7 +26,7 @@ export const projectsData = [
     isCurrent: true,
     isRecent: false,
     isLiveProject: false,
-    company: 'eHawkers Marketing',
+    company: 'eHawkers  Marketing',
     title: 'eHawkers Marketing',
     role: 'Software Engineering Intern',
     shortDescription:
