@@ -352,7 +352,12 @@ const resolveImageSrc = (image) =>
 const isPortraitImage = (image) => {
   if (typeof image === 'object' && image?.format) return image.format === 'mobile';
   const imageName = resolveImageSrc(image).toLowerCase();
-  return imageName.includes('phone') || imageName.includes('mobile');
+  return (
+    imageName.includes('phone') ||
+    imageName.includes('mobile') ||
+    imageName.includes('surakshit') ||
+    (imageName.includes('bhojankart') && !imageName.includes('admin'))
+  );
 };
 
 // ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
@@ -393,7 +398,7 @@ const ProjectsInteractive = () => {
               <span className="text-[#C7B7A3]">eHawkers</span> Marketing
             </h2>
             <p className="text-[#C7B7A3]/70 text-xs sm:text-sm mt-1.5 sm:mt-2 font-mono">
-              Jun 2026 – Present
+              Jun 2026 – july 2026
             </p>
           </div>
         </div>
@@ -524,6 +529,7 @@ const ProjectsInteractive = () => {
 
 const FeaturedCard = ({ project, onClick }) => {
   const firstImage = resolveImageSrc(project.images[0]);
+  const isPortrait = isPortraitImage(firstImage);
   return (
     <motion.div
       whileHover={{ y: -4 }}
@@ -537,12 +543,33 @@ const FeaturedCard = ({ project, onClick }) => {
             Live
           </div>
         )}
-        <Image
-          src={`/projects/${firstImage}`}
-          alt={project.title}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-700"
-        />
+        {isPortrait ? (
+          <>
+            <Image
+              src={`/projects/${firstImage}`}
+              alt=""
+              fill
+              className="object-cover blur-md opacity-30 scale-110 pointer-events-none"
+            />
+            <div className="absolute inset-0 flex justify-center">
+              <div className="relative h-full aspect-[9/16]">
+                <Image
+                  src={`/projects/${firstImage}`}
+                  alt={project.title}
+                  fill
+                  className="object-contain group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+            </div>
+          </>
+        ) : (
+          <Image
+            src={`/projects/${firstImage}`}
+            alt={project.title}
+            fill
+            className="object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#22080d] to-transparent opacity-90" />
         <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4">
           <h3 className="text-base sm:text-lg md:text-xl font-serif text-[#E8D8C4] mb-1.5 sm:mb-2 leading-tight">{project.title}</h3>
@@ -579,19 +606,41 @@ const FeaturedCard = ({ project, onClick }) => {
 
 const StandardCard = ({ project, onClick }) => {
   const firstImage = resolveImageSrc(project.images[0]);
+  const isPortrait = isPortraitImage(firstImage);
   return (
     <motion.div
       whileHover={{ y: -3 }}
       onClick={onClick}
       className="group cursor-pointer bg-[#2a0a10] border border-[#C7B7A3]/10 rounded-lg sm:rounded-xl overflow-hidden hover:border-[#C7B7A3]/40 transition-all duration-300"
     >
-      <div className="relative aspect-video w-full bg-[#000]">
-        <Image
-          src={`/projects/${firstImage}`}
-          alt={project.title}
-          fill
-          className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
-        />
+      <div className="relative aspect-video w-full bg-[#000] overflow-hidden">
+        {isPortrait ? (
+          <>
+            <Image
+              src={`/projects/${firstImage}`}
+              alt=""
+              fill
+              className="object-cover blur-md opacity-30 scale-110 pointer-events-none"
+            />
+            <div className="absolute inset-0 flex justify-center">
+              <div className="relative h-full aspect-[9/16]">
+                <Image
+                  src={`/projects/${firstImage}`}
+                  alt={project.title}
+                  fill
+                  className="object-contain opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                />
+              </div>
+            </div>
+          </>
+        ) : (
+          <Image
+            src={`/projects/${firstImage}`}
+            alt={project.title}
+            fill
+            className="object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+          />
+        )}
       </div>
       <div className="p-2.5 sm:p-3.5 md:p-4">
         <div className="flex justify-between items-start mb-1 sm:mb-1.5">
