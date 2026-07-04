@@ -8,7 +8,9 @@
   --text-muted: #C7B7A3;        /* Muted beige for secondary elements */
 }
 
-html, body {
+
+ body {
+  
   min-height: 100%;
   background: var(--bg-dark);
   color: var(--text-cream);
@@ -58,3 +60,4 @@ html, body {
   overflow: hidden;
   z-index: 1;
 }
+
