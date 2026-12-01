@@ -417,30 +417,52 @@ const ClosingSection = () => {
                 </form>
             </motion.div>
 
-            {/* 2. THE RESUME BOX (Rectangular, below form) */}
-            <motion.a
-                href="/Sujal_koshta_resume.pdf"
-                download="Sujal_Koshta_Resume"
+            {/* 2. THE RESUME DOWNLOADS */}
+            <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full bg-[#E8D8C4]/5 border border-[#C7B7A3]/20 p-5 rounded-xl flex items-center justify-between cursor-pointer group hover:bg-[#E8D8C4] transition-colors duration-300"
+                className="grid grid-cols-1 gap-3"
             >
-                <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-lg bg-[#2a0a10] flex items-center justify-center text-[#E8D8C4] group-hover:bg-[#2a0a10]/10 group-hover:text-[#2a0a10] transition-colors">
-                        <FaFingerprint className="text-lg" />
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-[#E8D8C4] font-bold text-sm tracking-wide group-hover:text-[#2a0a10]">RESUME.PDF</span>
-                        <span className="text-[#C7B7A3]/50 text-[10px] uppercase font-mono group-hover:text-[#2a0a10]/60">Secure Download • 1.2MB</span>
-                    </div>
-                </div>
-                <div className="text-[#C7B7A3] group-hover:text-[#2a0a10] transition-colors">
-                    <FaFileDownload className="text-xl" />
-                </div>
-            </motion.a>
+                {[
+                    {
+                        href: "/Sujal_Koshta_Backend_Resume.pdf",
+                        download: "Sujal_Koshta_Backend_Resume.pdf",
+                        label: "BACKEND RESUME",
+                    },
+                    {
+                        href: "/Sujal_Koshta_AIML_Resume.pdf",
+                        download: "Sujal_Koshta_AIML_Resume.pdf",
+                        label: "AIML RESUME",
+                    },
+                ].map((resume) => (
+                    <motion.a
+                        key={resume.label}
+                        href={resume.href}
+                        download={resume.download}
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="w-full bg-[#E8D8C4]/5 border border-[#C7B7A3]/20 p-4 rounded-xl flex items-center justify-between cursor-pointer group hover:bg-[#E8D8C4] transition-colors duration-300"
+                    >
+                        <div className="flex items-center gap-4">
+                            <div className="w-10 h-10 rounded-lg bg-[#2a0a10] flex items-center justify-center text-[#E8D8C4] group-hover:bg-[#2a0a10]/10 group-hover:text-[#2a0a10] transition-colors">
+                                <FaFingerprint className="text-lg" />
+                            </div>
+                            <div className="flex flex-col">
+                                <span className="text-[#E8D8C4] font-bold text-sm tracking-wide group-hover:text-[#2a0a10]">
+                                    {resume.label}
+                                </span>
+                                <span className="text-[#C7B7A3]/50 text-[10px] uppercase font-mono group-hover:text-[#2a0a10]/60">
+                                    Secure Download
+                                </span>
+                            </div>
+                        </div>
+                        <div className="text-[#C7B7A3] group-hover:text-[#2a0a10] transition-colors">
+                            <FaFileDownload className="text-xl" />
+                        </div>
+                    </motion.a>
+                ))}
+            </motion.div>
 
         </div>
       </div>
